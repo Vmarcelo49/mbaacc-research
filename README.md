@@ -22,10 +22,14 @@ O executável, arquivos do jogo, projetos Ghidra, dumps e exportações brutas f
 
 - [Busca na pesquisa](docs/SEARCH.md): encontre funções por descrição, tópico, chamada externa, símbolo, endereço ou referência histórica.
 
+## Uso pelo remake
+
+O [mbaacc-remake](../mbaacc-remake) usa este repositório como **fonte primária de pesquisa de engenharia reversa**: os agentes do remake começam qualquer pergunta sobre uma função, VA ou subsistema aqui (skill `research-lookup` do remake), e só depois leem e citam os bytes com as próprias ferramentas e provam o comportamento com o oracle. Uma entrada aceita é uma pista para o remake, não evidência `traced` nem `observed`. O fluxo de volta é indireto: os relatórios `docs/p4` do remake citam VAs e nomes `FUN_`, e `tools/build_queue.py --remake ../mbaacc-remake` os coleta como evidência histórica na próxima execução. Nenhum código de gameplay entra aqui.
+
 - [Inventário e fila](docs/QUEUE.md): snapshot headless do Ghidra e fila histórica (857 entradas citadas no remake e no MBAA-Decomp).
 - [Operação](docs/HARNESS.md): ledger SQLite, fases, estado medido e rotina de vários dias.
 - [Loop do coordenador](docs/LOOP.md), [protocolo do worker](docs/WORKER_PROTOCOL.md) e [referência do operador](docs/COORDINATOR.md): como agentes de uma sessão propõem, revisam e reconciliam funções.
 
-A triagem histórica está fechada (857 itens). As 4.589 funções restantes estão na fase `discovery`, analisadas a partir do binário por uma proposta e uma revisão cega independente. Nada é publicado no catálogo sem um passo explícito de publicação.
+A triagem histórica está fechada (857 itens) e a fase `discovery` também (4.589 funções, analisadas a partir do binário por uma proposta e uma revisão cega independente): 4.541 aceitas e 48 em disputa preservada. Nada é publicado no catálogo sem um passo explícito de publicação.
 
 Testes: `python3 -m unittest discover -s tests` (somente dados sintéticos).

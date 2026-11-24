@@ -1,6 +1,6 @@
 # Buscar na pesquisa do MBAACC
 
-Use `python3 tools/search_research.py` na raiz do repositório. A ferramenta cruza o inventário do Ghidra, a fila histórica e as submissões do ledger. Ela abre o SQLite em modo somente leitura, consulta um snapshot consistente mesmo com workers rodando e verifica que os três arquivos pertencem ao mesmo alvo e à mesma exportação. Não precisa abrir o Ghidra, executar o jogo ou acessar os checkouts históricos.
+Use `python3 tools/search_research.py` na raiz do repositório (ou `python3 ../mbaacc-research/tools/search_research.py` a partir do mbaacc-remake; os caminhos padrão são relativos ao script, não ao diretório atual). A ferramenta cruza o inventário do Ghidra, a fila histórica e as submissões do ledger. Ela abre o SQLite em modo somente leitura, consulta um snapshot consistente mesmo com workers rodando e verifica que os três arquivos pertencem ao mesmo alvo e à mesma exportação. Não precisa abrir o Ghidra, executar o jogo ou acessar os checkouts históricos.
 
 ## Exemplos
 

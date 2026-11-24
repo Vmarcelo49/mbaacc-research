@@ -9,7 +9,7 @@ O estado de trabalho fica em SQLite (`local-data/ledger/main.sqlite3`), não num
 | remake | 623 | `triaged` (492 supported / 115 lead / 16 unknown) |
 | legacy | 121 | `triaged` (21 / 95 / 5) |
 | address_hints | 113 | `triaged` (16 / 75 / 22) |
-| discovery | 4.589 | `pending`, em 144 lotes de ≤32; pacotes em `local-data/packets/discovery/` |
+| discovery | 4.589 | fechada em 2026-11-24: 4.541 `accepted` (2.090 com categoria de consenso, 8 com nome) e 48 `disputed`; 0 `blocked` |
 
 Triagem histórica é terminal e **não** é aceitação: nenhum nome entrou no catálogo. Os documentos de triagem continuam em `local-data/reviews/` e servem de pistas para a descoberta.
 
