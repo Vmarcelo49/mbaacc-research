@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "target_id": "mbaacc-107-rev140",
+  "executable": {
+    "filename": "MBAA.exe",
+    "build_label": "MBAACC Ver.1.07 Rev.1.4.0",
+    "sha256": "6d1415ca9573100e86a779ac2f81e9bedd322664e3daeae0229a67d13720310a",
+    "size_bytes": 1404928,
+    "format": "PE32",
+    "architecture": "i386",
+    "image_base": "0x00400000",
+    "entry_va": "0x004e3d7e"
+  },
+  "reference_analysis": {
+    "tool": "Ghidra",
+    "version": "12.2",
+    "language_id": "x86:LE:32:default",
+    "counts": {
+      "internal_functions": 5446,
+      "internal_thunks": 55,
+      "external_functions": 247,
+      "total_functions": 5693
+    }
+  }
+}

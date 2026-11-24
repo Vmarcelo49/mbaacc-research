@@ -1,0 +1,26 @@
+# Local inputs, scratch data, and generated analysis
+/local-data/
+/build/
+/extracted/
+/dumps/
+/MBAACC
+/reference/
+*.gpr
+*.rep
+*.gdt
+*.gzf
+*.exe
+*.dll
+*.pdb
+*.p
+*.dat
+*.bin
+*.zip
+*.7z
+*.ghidra.lock
+
+# Local tooling
+/.env
+/.venv/
+__pycache__/
+*.pyc
