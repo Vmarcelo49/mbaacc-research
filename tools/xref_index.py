@@ -56,11 +56,20 @@ def file_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def validate_inventory_counts(inventory: dict, target: dict) -> None:
+    expected = target.get('reference_analysis', {}).get('counts', {})
+    observed = inventory.get('counts', {})
+    for key in ('internal_functions', 'internal_thunks', 'external_functions', 'total_functions'):
+        if key not in expected or observed.get(key) != expected[key]:
+            raise ValueError(f'inventory count mismatch for {key}')
+
+
 def load_identity(exe: Path, target_path: Path, inventory_path: Path) -> tuple[SW.PinnedPE, dict, dict, str]:
     target = json.loads(target_path.read_bytes())
     inventory = json.loads(inventory_path.read_bytes())
     pe = SW.PinnedPE.from_path(exe, target)
     validate_inventory(inventory, target, pe.sha256)
+    validate_inventory_counts(inventory, target)
     if inventory.get('target_id') != target.get('target_id'):
         raise ValueError('inventory target_id does not match the target manifest')
     return pe, target, inventory, file_sha256(inventory_path)

@@ -112,6 +112,11 @@ class XrefQueryTest(unittest.TestCase):
         self.assertEqual(1, bulk['total_sites'])
         self.assertEqual('rep_stos', bulk['functions'][0]['sites'][0]['bulk_kind'])
 
+    def test_inventory_reference_counts_must_match(self):
+        target = {'reference_analysis': {'counts': {'internal_functions': 2}}}
+        with self.assertRaisesRegex(ValueError, 'internal_functions'):
+            XI.validate_inventory_counts({'counts': {'internal_functions': 1}}, target)
+
     def test_index_identity_mismatch_fails_closed(self):
         meta = {row['key']: row['value'] for row in self.conn.execute('SELECT key, value FROM meta')}
         meta.update(schema_version='1', decoder=XI.DECODER, target_id='synthetic',

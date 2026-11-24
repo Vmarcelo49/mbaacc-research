@@ -134,6 +134,7 @@ def run(args) -> dict:
         raise ValueError('executable does not match the pinned target')
     inventory_hash = sha256_file(args.inventory)
     EI.validate_inventory(inventory, target, actual_sha)
+    XI.validate_inventory_counts(inventory, target)
     queue = json.loads(args.queue.read_bytes())
     if queue.get('inventory_sha256') != inventory_hash or queue.get('executable_sha256') != actual_sha:
         raise ValueError('queue does not match the inventory/target')
