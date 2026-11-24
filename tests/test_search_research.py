@@ -103,6 +103,30 @@ class ResearchSearchTest(unittest.TestCase):
         self.assertEqual(hit['matched_references'][0]['resolution'], 'interior')
         self.assertEqual(self.query('--unresolved', '--ref-va', '123')['references'][0]['va'], 123)
 
+    def test_exclude_text_and_consensus_ranking(self):
+        self.assertEqual(0, self.query('--text', 'particle', '--exclude-text', 'particle')['total'])
+        self.assertEqual(1, self.query('--text', 'particle', '--exclude-text', 'exception')['total'])
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute('UPDATE items SET consensus = ? WHERE entry_va = ?',
+                         (json.dumps({'category': 'effects'}), 0x402000))
+            conn.execute('UPDATE items SET consensus = NULL WHERE entry_va = ?', (0x401000,))
+            row = dict(entry_va=0x402000, category='effects', name=None, outcome='supported',
+                       summary='Particle second hit.', limits='', evidence=[])
+            conn.execute('INSERT INTO submissions VALUES (?, ?, ?, ?, ?, ?)',
+                         ('sub-rank', 'review', 'accepted', 'w', json.dumps({'rows': [row]}), 99))
+        hits = self.query('--text', 'particle')['functions']
+        self.assertEqual([0x402000, 0x401000], [hit['entry_va'] for hit in hits])
+        hits = self.query('--text', 'particle', '--rank', 'va')['functions']
+        self.assertEqual([0x401000, 0x402000], [hit['entry_va'] for hit in hits])
+
+    def test_unowned_va_reports_nearest_functions(self):
+        result = self.query('--va', '0x403000')
+        self.assertEqual([], result['functions'])
+        hint = result['address_hint']
+        self.assertEqual('not inside any inventory function (unanalyzed code or data)', hint['message'])
+        self.assertEqual(0x402000, hint['nearest_preceding_function']['entry_va'])
+        self.assertIsNone(hint['nearest_following_function'])
+
     def test_snapshot_mismatch_fails_closed(self):
         queue = Path(self.paths[3])
         queue.write_text(queue.read_text(encoding='utf-8') + '\n', encoding='utf-8')
