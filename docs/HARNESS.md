@@ -17,7 +17,7 @@ Triagem histórica é terminal e **não** é aceitação: nenhum nome entrou no 
 
 - **Triagem histórica:** leitura das fontes antigas com `supported`, `lead` ou `unknown` por entrada, validada e com as citações re-hasheadas (`tools/audit_history.py`).
 - **Descoberta:** um agente propõe a partir do binário fixado (`kind: proposal`); outro, com identidade diferente e sem ver a proposta, decide de novo (`kind: review`). `reconcile` compara apenas `category, name, origin, outcome` e aceita o **consenso**: o que as duas decisões afirmam em comum (se uma não dá nome ou dá um outcome mais fraco, fica o mais fraco; gravado em `items.consensus`). Um conflito real (categorias diferentes, nomes diferentes, `game` contra `library`, ou `supported` contra `unknown`) vira `contested` e recebe uma **terceira decisão cega** (`claim --tiebreak`, por alguém que não escreveu nenhuma das duas). Se a terceira concorda com uma das anteriores, o consenso entre as duas é aceito; senão, o item fica `disputed` para revisão humana.
-- **Publicação:** passo separado. `ledger.py export` gera as entradas de `tools/publish_catalog.py`, que reverifica o PE e exige revisores distintos do coordenador. O padrão é dry-run.
+- **Publicação:** passo separado. `tools/build_catalog.py` agrupa as decisões aceitas por par de revisores (usando o desempate cego quando ele decidiu) e chama `tools/publish_catalog.py`, que reverifica o PE e exige revisores distintos do coordenador. Só escreve em `catalog/` com `--apply`; o padrão é dry-run. `ledger.py export` continua disponível para inspecionar um lote individual.
 
 ## Rodada de trabalho (agentes dentro de uma sessão)
 

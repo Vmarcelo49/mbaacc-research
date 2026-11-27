@@ -14,4 +14,30 @@ O catálogo guarda **anotações revisadas**. O inventário integral do Ghidra �
 - Uma categoria pode ser aceita sem um nome. Um nome aceito deve descrever o comportamento demonstrado da função, não apenas o de um ramo. Use nomes descritivos em inglês, em `snake_case`, com prefixo `mbaa_` para rotinas internas do jogo. Não os apresente como símbolos originais recuperados.
 - A fila local distingue `unreviewed`, `proposed`, `accepted` e `disputed` para decisões de categoria e nome. Uma conclusão `unknown` é válida e não conta como classificação semântica na métrica de cobertura.
 
-Cada anotação aceita deve referenciar a [evidência](../docs/EVIDENCE.md) que sustenta a decisão. O formato das decisões é validado por `tools/review_schema.py`, e a publicação é feita por `tools/publish_catalog.py`, que exige duas decisões independentes concordantes e reverifica o PE. Ainda não há registros publicados.
+Cada anotação aceita deve referenciar a [evidência](../docs/EVIDENCE.md) que sustenta a decisão. O formato das decisões é validado por `tools/review_schema.py`, e a publicação passa por `tools/publish_catalog.py`: exige duas decisões independentes que concordem e reverifica cada intervalo estático contra o PE fixado.
+
+## Arquivos publicados
+
+- [`entries.json`](entries.json): 825 anotações revisadas. Cada entrada traz `entry_va`, `rva`, `category`, `name` (quando há), `origin`, `summary`, `limits`, `reviewers` e as âncoras estáticas com o digest dos bytes. Os 8 nomes aceitos são hipóteses descritas, não símbolos originais recuperados.
+- [`index.json`](index.json): índice compacto e ordenado por VA, com `ghidra_name` do inventário para cruzar com o projeto de análise. É a forma mais rápida de buscar uma função.
+
+Critérios de inclusão: conclusão acordada `supported`, categoria ou nome acordado (não apenas `unknown`), dois revisores distintos e todas as âncoras estáticas verificadas no binário com o SHA-256 fixado. Itens com conclusão mais fraca, 11 com `supported` mas sem categoria/nome acordado e 48 em disputa ficam de fora. O catálogo não contém binário, projeto Ghidra, dump nem pseudocódigo bruto.
+
+Exemplos de consulta:
+
+```sh
+jq '.entries[] | select(.name != null) | {entry_va, name, category}' catalog/index.json
+jq '.entries[] | select(.entry_va == 4248688)' catalog/index.json
+jq '.entries[] | select(.category == "input") | {entry_va, summary}' catalog/entries.json
+```
+
+## Regeneração
+
+Com o ledger local, o inventário e uma cópia do `MBAA.exe` que bate com o SHA fixado:
+
+```sh
+python3 tools/build_catalog.py --exe /caminho/para/MBAA.exe --coordinator <nome>
+python3 tools/build_catalog.py --exe /caminho/para/MBAA.exe --coordinator <nome> --apply
+```
+
+O padrão é dry-run: imprime contagens e motivos de exclusão sem tocar nos arquivos. `--apply` reescreve `entries.json` e `index.json` de forma atômica e determinística. Em caso de desempate cego, a publicação usa a decisão original que concordou com o terceiro revisor — nunca um par que discordou.
